@@ -1,0 +1,94 @@
+use BKT
+
+select * from B_K_T
+
+select distinct(Item_Fat_Content) from B_K_T
+
+DROP TABLE B_K_T
+---data cleaning -------
+
+select * from B_K_T
+
+
+update B_K_T
+set Item_Fat_Content =
+CASE
+WHEN Item_Fat_Content IN ('low fat','LF') then 'Low Fat'
+WHEN Item_Fat_Content = 'reg' then 'Regular'
+else
+Item_Fat_Content
+end;
+
+
+--------------------1st kpi-------
+
+
+
+
+select cast(sum(Total_Sales)/1000000 as decimal(10,2)) as Total_Overall_sales from B_K_T
+
+
+--------------------2nd kpi-----
+
+select cast(avg(Total_Sales) as int) as Average_overall_sales from B_K_T
+
+
+--------------------3rd kpi----------------
+
+select count(Item_Identifier) as No_of_items from B_K_T
+
+
+select count(*) as No_of_items from B_K_T
+
+
+-----4th Kpi-----
+
+select cast(Avg(Rating)as decimal(10,1)) as Avg_overall_rating from B_K_T
+
+
+
+----GRANULAR REQUIREMENTS------------------------------------------
+
+----1-----
+
+select * from B_K_T
+
+
+select Item_Fat_Content,cast(sum(Total_Sales)as decimal(10,2)) as Total_overall_sales
+from B_K_T
+group by Item_Fat_Content
+
+
+----2-----------------------
+
+select * from B_K_T
+
+select Item_Type,cast(sum(Total_Sales)as int) as Total_overall_sales
+from B_K_T
+group by Item_Type
+order by Total_overall_sales desc
+
+--3----
+
+select * from B_K_T
+
+select Outlet_Establishment_Year,cast(sum(Total_Sales)as int) as Total_overall_sales
+from B_K_T
+group by Outlet_Establishment_Year
+order by Total_overall_sales desc
+
+---4
+
+select Outlet_Location_Type, cast(sum(Total_Sales)as int) as Total_overall_sales
+from B_K_T
+group by Outlet_Location_Type
+
+-5-----
+
+select Outlet_Type,
+cast(sum(Total_Sales)as decimal(10,2)) as Total_overall_sales,
+cast(avg(Total_Sales)as int) as Avg_overall_sales,
+count(*) as No_of_items,
+cast(Avg(Rating)as decimal(10,1)) as Avg_overall_rating
+from B_K_T
+group by Outlet_Type
